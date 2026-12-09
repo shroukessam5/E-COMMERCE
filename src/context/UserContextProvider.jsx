@@ -1,4 +1,3 @@
-/* eslint-disable no-unused-vars */
 import {useState } from "react";
 import { userContext } from "./userContext";
 export default function UserContextProvider(props){

@@ -1,4 +1,4 @@
-import img from '../../assets/images/error404.jpeg'
+import img from '../../assets/images/notfound.jpg'
 export default function Notfound() {
   return (
     <div className="text-center my-3">

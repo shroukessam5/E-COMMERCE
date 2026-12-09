@@ -1,4 +1,4 @@
-/* eslint-disable no-unused-vars */
+
 import { ColorRing } from 'react-loader-spinner'
 
 export default function Loader() {

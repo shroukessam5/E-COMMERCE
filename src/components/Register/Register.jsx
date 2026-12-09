@@ -1,4 +1,3 @@
-/* eslint-disable no-unused-vars */
 import axios from "axios";
 import { useFormik } from "formik"
 import { useContext, useState } from "react";
@@ -55,10 +54,10 @@ rePassword:Yup.string().required('confirm password is required').oneOf([Yup.ref(
   <div className="container">
     <div className="row justify-content-center">
       <div className="col-12 col-sm-10 col-md-8 col-lg-6 col-xl-5 col-xxl-4">
-        <div className="card border border-light-subtle rounded-3 shadow-sm">
+        <div className="card border border-light-subtle rounded-3 shadow">
           <div className="card-body p-3 p-md-4 p-xl-5">
             <div className="text-center mb-3">
-              <h2 className="text-danger fw-bold">Register Now</h2>
+              <h2 className="text-primary fw-bold">Register Now</h2>
             </div>
             <h2 className="fs-6 fw-normal text-center text-secondary mb-4">Enter your details to register</h2>
             {apiError?
@@ -126,7 +125,7 @@ rePassword:Yup.string().required('confirm password is required').oneOf([Yup.ref(
                   </div>
                 <div className="col-12">
                   <div className="d-grid my-3">
-                    <button className="btn btn-danger btn-lg" type="submit">Register</button>
+                    <button className="btn btn-primary btn-lg" type="submit">Register</button>
                   </div>
                 </div>
                 

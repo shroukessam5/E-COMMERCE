@@ -1,34 +1,36 @@
-const orders = [
-  {
-    id: 1001,
-    date: '2026-11-20',
-    status: 'Delivered',
-    total: 1250,
-    items: ['Cotton T-shirt', 'Blue Jeans'],
-  },
-  {
-    id: 1002,
-    date: '2026-11-22',
-    status: 'Shipped',
-    total: 840,
-    items: ['Running Shoes'],
-  },
-  {
-    id: 1003,
-    date: '2026-11-25',
-    status: 'Pending',
-    total: 320,
-    items: ['Leather Wallet', 'Sunglasses'],
-  },
-]
+import axios from "axios";
+import { useEffect, useState } from "react";
 
-function getStatusClass(status){
-  if(status === 'Delivered') return 'bg-success'
-  if(status === 'Shipped') return 'bg-info'
+function getStatusClass(status) {
+  if (status === 'Paid') return 'bg-success'
   return 'bg-warning text-dark'
 }
 
 export default function Allorders() {
+
+  const [orders, setOrders] = useState([]);
+
+  async function getOrders() {
+
+    let token = localStorage.getItem('userToken');
+    let tokenParts = token.split('.');
+    let userInfo = JSON.parse(atob(tokenParts[1]));
+    let userId = userInfo.id;
+
+    await axios.get(`https://ecommerce.routemisr.com/api/v1/orders/user/${userId}`)
+      .then((response) => {
+        console.log('orders response:', response.data);
+        setOrders(response.data);
+      })
+      .catch((error) => {
+        console.log('orders error:', error.response?.data || error);
+      });
+  }
+
+  useEffect(() => {
+    getOrders();
+  }, []);
+
   return (
     <div className="container py-5">
       <h2 className="text-secondary mb-4 text-center">My Orders</h2>
@@ -41,19 +43,21 @@ export default function Allorders() {
               <th>Date</th>
               <th>Items</th>
               <th>Total</th>
-              <th>Status</th>
+              <th>Payment Status</th>
             </tr>
           </thead>
           <tbody>
-            {orders.map((order)=>{
+            {orders.map((order) => {
               return (
-                <tr key={order.id}>
-                  <td>#{order.id}</td>
-                  <td>{order.date}</td>
-                  <td>{order.items.join(', ')}</td>
-                  <td>{order.total} EGP</td>
+                <tr key={order._id}>
+                  <td>#{order._id}</td>
+                  <td>{order.createdAt}</td>
+                  <td>{order.cartItems?.map((item) => item.product?.title).join(', ')}</td>
+                  <td>{order.totalOrderPrice} EGP</td>
                   <td>
-                    <span className={`badge ${getStatusClass(order.status)}`}>{order.status}</span>
+                    <span className={`badge ${getStatusClass(order.isPaid ? 'Paid' : 'Pending')}`}>
+                      {order.isPaid ? 'Paid' : 'Pending'}
+                    </span>
                   </td>
                 </tr>
               )
@@ -64,3 +68,8 @@ export default function Allorders() {
     </div>
   )
 }
+
+
+
+
+
